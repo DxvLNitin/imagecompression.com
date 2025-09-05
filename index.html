@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Compressor - Upload</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>📂 Upload Image</h1>
+    <p class="subtitle">Upload your image, set quality, and resize if needed</p>
+
+    <input type="file" id="upload" accept="image/*">
+
+    <label for="quality">Compression Quality</label>
+    <input type="range" id="quality" min="10" max="100" value="70">
+    <span id="quality-value">70%</span>
+
+    <label for="resize">Resize Width (px)</label>
+    <input type="number" id="resize" placeholder="Leave blank for original width">
+
+    <button id="next" class="btn primary">Next → Compress</button>
+  </div>
+
+  <script>
+    const upload = document.getElementById("upload");
+    const qualityInput = document.getElementById("quality");
+    const qualityValue = document.getElementById("quality-value");
+    const resizeInput = document.getElementById("resize");
+    const nextBtn = document.getElementById("next");
+
+    qualityInput.addEventListener("input", () => {
+      qualityValue.textContent = qualityInput.value + "%";
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const file = upload.files[0];
+      if (!file) {
+        alert("⚠ Please upload an image first!");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem("originalImage", reader.result);
+        localStorage.setItem("quality", qualityInput.value);
+        localStorage.setItem("resize", resizeInput.value);
+        window.location.href = "compress.html";
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

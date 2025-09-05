@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Compressor - Preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>📉 Preview</h1>
+    <img id="preview" style="max-width:100%;border-radius:8px;">
+    <div id="filesize" class="info"></div>
+
+    <div style="margin-top:20px;">
+      <button id="download" class="btn primary">⬇ Download Image</button>
+      <button id="goBack" class="btn secondary">⬅ Go Back</button>
+    </div>
+  </div>
+
+  <script>
+    const preview = document.getElementById("preview");
+    const filesize = document.getElementById("filesize");
+    const downloadBtn = document.getElementById("download");
+    const goBackBtn = document.getElementById("goBack");
+
+    const original = localStorage.getItem("originalImage");
+    const compressed = localStorage.getItem("compressedImage");
+
+    if (!compressed) {
+      alert("⚠ No compressed image found.");
+      window.location.href = "index.html";
+    }
+
+    preview.src = compressed;
+
+    // Show file sizes
+    const originalKB = Math.round((original.length * 3 / 4) / 1024);
+    const compressedKB = Math.round((compressed.length * 3 / 4) / 1024);
+    filesize.textContent = `Original: ${originalKB} KB → Compressed: ${compressedKB} KB`;
+
+    // Download button
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = compressed;
+      link.download = "compressed.jpg";
+      link.click();
+      window.location.href = "download.html";
+    });
+
+    // Go Back button
+    goBackBtn.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
